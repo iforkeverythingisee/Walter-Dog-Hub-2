@@ -704,7 +704,7 @@
 
   <noscript>
     <div style="position:relative;z-index:100;padding:20px;text-align:center;font-family:monospace;background:#18181b;color:#fff;">
-      Walter Dog's Hub needs JavaScript enabled to work. Please turn it on and refresh.If u don't know how WOMP WOMP!
+      Walter Dog's Hub needs Java enabled to work. Please turn it on and refresh.If u don't know how WOMP WOMP!
     </div>
   </noscript>
 
@@ -1291,6 +1291,8 @@
 
       const currentPhrase = phrases[phraseIndex];
 
+      // tysm random tutorials for helping me
+
       if (!isDeleting) {
         textEl.textContent = currentPhrase.substring(0, charIndex + 1);
         charIndex++;
@@ -1338,6 +1340,7 @@
     }
 
     /* --- TOOL MODAL FUNCTIONS (focus managed + Escape closes) --- */
+    // i didn't make ts so idk what ts does
     let openModalId = null;
     let modalReturnFocus = null;
 
@@ -1557,7 +1560,7 @@
   </script>
   <script>
 async function executeInNewTab() {
-  // 1. Open new tab immediately (prevents popup blocker)
+  // summon le tab
   const newTab = window.open('', '_blank');
   
   // Display a temporary loading state in the new tab
@@ -1566,12 +1569,12 @@ async function executeInNewTab() {
   }
 
   try {
-    // 2. Fetch the raw HTML content directly from the GitHub repository
+    // 2. Steal.. i mean borrow le raw github content
     const rawUrl = 'https://raw.githubusercontent.com/iforkeverythingisee/Walter-Dog-Hub/main/Reference/noahs-tutoring.html';
     const response = await fetch(rawUrl);
     const htmlCode = await response.text();
 
-    // 3. Render and execute the fetched HTML code in the new tab
+    // 3. i alone am the fetched one - raw github content
     if (newTab) {
       newTab.document.open();
       newTab.document.write(htmlCode);
@@ -1585,6 +1588,18 @@ async function executeInNewTab() {
   }
 }
 </script>
+<script>
+  window.addEventListener('beforeunload', function (e) {
+            // Cancel the event as stated by the standard.
+            e.preventDefault();
+            // Older browsers require a returnValue to be set.
+            e.returnValue = '';
+        });
+  // made for the dumbos who keep accidentally ctrl-w ing it....
+  //tysm to codekinda for helping me ig
+</script>
+
+
 
   <!-- EXTERNAL SCRIPTS -->
   <script src="https://cdn.jsdelivr.net/gh/bubbls/ugs-singlefile@main/searchbut.js"></script>
