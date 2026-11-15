@@ -1,8 +1,8 @@
 
 {
-  "name": "walter-dog-hub",
+  "name": "All About Great Dalmations",
   "version": "5.210",
-  "description": "Walter Dog's Hub - Single file Cungadero",
+  "description": "Learn about Great Dalmations and become a expert.",
   "private": true,
   "scripts": {
     "lint": "html-validate Hub.html Launcher",
