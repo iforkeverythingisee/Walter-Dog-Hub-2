@@ -751,15 +751,15 @@
       <div id="sections-container"></div>
     </section>
 
-    <!-- MOVIES TAB -->
-    <section class="movies-section" id="moviesSection" aria-label="Movies">
+    <!-- MOVIES/SHOWS TAB -->
+    <section class="movies-section" id="moviesSection" aria-label="Movies/Shows">
       <button type="button" class="go-home-btn" onclick="switchTab('home')">← Go to Home</button>
-      <div class="movie-counter" id="movieCounter" role="status" aria-live="polite">Loaded Movies: 0</div>
+      <div class="movie-counter" id="movieCounter" role="status" aria-live="polite">Loaded Movies/Shows: 0</div>
       <div class="movie-actions">
-        <input type="text" placeholder="SEARCH MOVIES..." id="movieSearchInput" class="search-input" aria-label="Search movies" autocomplete="off" oninput="filterMovies()">
+        <input type="text" placeholder="SEARCH MOVIES/SHOWS..." id="movieSearchInput" class="search-input" aria-label="Search movies/shows" autocomplete="off" oninput="filterMovies()">
         <button type="button" class="reload-btn" onclick="openRandomMovie()">Surprise me</button>
       </div>
-      <p id="movieEmpty" class="empty-results" hidden>No movies match that search. Try something else (Or do ur homework) 🥹</p>
+      <p id="movieEmpty" class="empty-results" hidden>No movies/shows match that search. Try something else (Or do ur homework) 🥹</p>
       <div id="movies-container" class="buttons-container"></div>
     </section>
 
