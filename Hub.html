@@ -1000,7 +1000,7 @@
     }
 
     /* --- MOVIES --- */
-    let currentMovies = moviesList.slice();
+let currentMovies = moviesList.slice();
 
     function renderMovies(list) {
       const container = document.getElementById('movies-container');
@@ -1014,9 +1014,21 @@
       list.forEach(movie => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.textContent = movie.title;
         btn.className = 'movie-btn';
         btn.onclick = () => openPopup(movie.url);
+
+        // Main title
+        const titleEl = document.createElement('span');
+        titleEl.className = 'movie-title';
+        titleEl.textContent = movie.title;
+        btn.appendChild(titleEl);
+
+        // Subheading description
+        const descEl = document.createElement('span');
+        descEl.className = 'movie-desc';
+        descEl.textContent = movie.description || '';
+        btn.appendChild(descEl);
+
         container.appendChild(btn);
       });
     }
@@ -1024,7 +1036,10 @@
     function filterMovies() {
       const input = document.getElementById('movieSearchInput');
       const q = (input ? input.value : '').toLowerCase().trim();
-      const filtered = moviesList.filter(m => m.title.toLowerCase().includes(q));
+      const filtered = moviesList.filter(m => 
+        m.title.toLowerCase().includes(q) || 
+        (m.description && m.description.toLowerCase().includes(q))
+      );
       renderMovies(filtered);
     }
 
@@ -1033,7 +1048,6 @@
       const movie = pool[Math.floor(Math.random() * pool.length)];
       if (movie) openPopup(movie.url);
     }
-
     /* --- TAB ROUTING (with #hash support) --- */
     let activeTab = 'home';
 
