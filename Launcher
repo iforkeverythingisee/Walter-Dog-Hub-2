@@ -88,7 +88,7 @@
 
   <script>
     // Tuffingson G Tuffingson raw link
-    const RAW_HUB_URL = 'https://raw.githubusercontent.com/iforkeverythingisee/Walter-Dog-Hub/refs/heads/main/Hub.html';
+    const RAW_HUB_URL = 'https://raw.githubusercontent.com/iforkeverythingisee/Walter-Dog-Hub./refs/heads/main/Hub.html';
     const FETCH_TIMEOUT_MS = 15000;
 
     const openBtn = document.getElementById('openBtn');
