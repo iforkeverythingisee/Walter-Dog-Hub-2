@@ -1,8 +1,8 @@
 
 {
-  "name": "All About Great Dalmations",
+  "name": "All About Great Dalmatians",
   "version": "5.210",
-  "description": "Learn about Great Dalmations and become a expert.",
+  "description": "Learn about Great Dalmatians and become a expert.",
   "private": true,
   "scripts": {
     "lint": "html-validate Hub.html Launcher",
