@@ -26,7 +26,6 @@ Made by L-Logix
 | **Credits** | Everyone who made this possible |
 | **Settings** | Cursor, accent colour, background, star density, animations |
 
-This is all in a SINGLE FILE launcher btw.
 
 ## How to use it
 
@@ -54,8 +53,6 @@ If storage is unavailable (for example when the hub is injected into an
 | Background Style | 6 swatches |
 | Star Density | Low, Medium, High |
 | Animations | On, Off |
-
-The page also remember your **prefers reduced motion** setting if your computer is SLOWWWWWWW.
 
 ## Keyboard shortcuts
 
