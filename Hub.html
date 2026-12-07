@@ -746,7 +746,7 @@
       <!-- GLASS NAV BAR -->
       <nav class="glass-nav" aria-label="Primary">
         <button type="button" class="nav-item active" id="navHome" aria-current="page" onclick="switchTab('home')">Home</button>
-        <button type="button" class="nav-item" id="navGames" onclick="switchTab('games')">Games</button>
+        <button type="button" class="nav-item" id="navgames" onclick="switchTab('games')">g@mes</button>
         <button type="button" class="nav-item" id="navMovies" onclick="switchTab('movies')">Streaming</button>
         <button type="button" class="nav-item" id="navTools" onclick="switchTab('tools')">Tools/Apps</button>
         <button type="button" class="nav-item" id="navCredits" onclick="switchTab('credits')">Credits</button>
@@ -757,12 +757,12 @@
       <div class="glass-time-box" id="timeBox">Loading time thingi...</div>
     </section>
 
-    <!-- GAMES TAB -->
-    <section class="games-section" id="gamesSection" aria-label="Games">
+    <!-- games TAB -->
+    <section class="games-section" id="gamesSection" aria-label="games">
       <button type="button" class="go-home-btn" onclick="switchTab('home')">← Go to Home</button>
-      <input type="text" placeholder="SEARCH G@MES..." id="searchInput" class="search-input" aria-label="Search games" autocomplete="off">
+      <input type="text" placeholder="SEARCH g@mes..." id="searchInput" class="search-input" aria-label="Search g@mes" autocomplete="off">
       <p id="gamesStatus" class="games-status" role="status" aria-live="polite">Loading the g@mes list…</p>
-      <button type="button" id="lolbutton" class="reload-btn" onclick="retryLoadGames()">Click to load if it isn't loading</button>
+      <button type="button" id="lolbutton" class="reload-btn" onclick="retryLoadgames()">Click to load if it isn't loading</button>
       <div id="sections-container"></div>
     </section>
 
@@ -811,13 +811,13 @@
             <span class="credit-desc">Created and maintains Walter Dog's Hub (also they are awesome🥹).</span>
           </div>
           <div class="credit-item">
-            <span class="credit-role">Games</span>
+            <span class="credit-role">g@mes</span>
             <span class="credit-name">UGS</span>
-            <span class="credit-desc">I stole the games hehehehehe.</span>
+            <span class="credit-desc">I stole the g@mes hehehehehe.</span>
           </div>
           <div class="credit-item">
             <span class="credit-role">Partnership</span>
-            <span class="credit-name">Eclip Games</span>
+            <span class="credit-name">Eclip g@mes</span>
             <span class="credit-desc">Thanks for everything :)</span>
           </div>
           <div class="credit-item">
@@ -1075,7 +1075,7 @@ let currentMovies = moviesList.slice();
 
     const TABS = {
       home:     { section: 'homeSection',     nav: 'navHome' },
-      games:    { section: 'gamesSection',    nav: 'navGames' },
+      games:    { section: 'gmesSection',    nav: 'navgames' },
       movies:   { section: 'moviesSection',   nav: 'navMovies' },
       tools:    { section: 'toolsSection',    nav: 'navTools' },
       credits:  { section: 'creditsSection',  nav: 'navCredits' },
@@ -1123,34 +1123,34 @@ let currentMovies = moviesList.slice();
       }
     }
 
-    /* --- GAMES LOADER STATUS --- */
-    function setGamesStatus(message, isError) {
+    /* --- g@mes LOADER STATUS --- */
+    function setgamesStatus(message, isError) {
       const el = document.getElementById('gamesStatus');
       if (!el) return;
       el.textContent = message || '';
       el.classList.toggle('error', !!isError);
     }
 
-    function onGamesScriptLoaded() {
+    function ongamesScriptLoaded() {
       const container = document.getElementById('sections-container');
       const count = container ? container.querySelectorAll('input[type="button"]').length : 0;
       if (count > 0) {
-        setGamesStatus(count.toLocaleString('en-US') + ' games loaded. Have fun (or not) 🥹');
+        setgamesStatus(count.toLocaleString('en-US') + ' g@mes loaded. Have fun (or not) 🥹');
       } else {
-        onGamesScriptFailed();
+        ongamesScriptFailed();
       }
     }
 
-    function onGamesScriptFailed() {
-      setGamesStatus("Couldn't fetch the games list. Check your connection, then use the button below.", true);
+    function ongamesScriptFailed() {
+      setgamesStatus("Couldn't fetch the g@mes list. Check your connection, then use the button below.", true);
     }
 
-    function retryLoadGames() {
-      setGamesStatus('Loading games…');
+    function retryLoadgames() {
+      setgamesStatus('Loading games…');
       const script = document.createElement('script');
       script.src = 'https://cdn.jsdelivr.net/gh/bubbls/ugs-singlefile@main/games.js?t=' + Date.now();
-      script.onload = onGamesScriptLoaded;
-      script.onerror = onGamesScriptFailed;
+      script.onload = ongamesScriptLoaded;
+      script.onerror = ongamesScriptFailed;
       document.body.appendChild(script);
     }
 
@@ -1585,14 +1585,14 @@ let currentMovies = moviesList.slice();
 
       syncTabFromHash();
 
-      // If the external games list never arrives, tell the user instead of
+      // If the external g@mes list never arrives, tell the user instead of
       // leaving an empty section with no explanation.
       window.addEventListener('load', function () {
         window.setTimeout(function () {
           const btn = document.getElementById('lolbutton');
           const container = document.getElementById('sections-container');
           if (btn && container && !container.children.length) {
-            onGamesScriptFailed();
+            ongamesScriptFailed();
           }
         }, 4000);
       });
@@ -1645,6 +1645,6 @@ async function executeInNewTab() {
 
   <!-- EXTERNAL SCRIPTS -->
   <script src="https://cdn.jsdelivr.net/gh/bubbls/ugs-singlefile@main/searchbut.js"></script>
-  <script src="https://cdn.jsdelivr.net/gh/bubbls/ugs-singlefile@main/games.js" onload="onGamesScriptLoaded()" onerror="onGamesScriptFailed()"></script>
+  <script src="https://cdn.jsdelivr.net/gh/bubbls/ugs-singlefile@main/games.js" onload="ongamesScriptLoaded()" onerror="ongamesScriptFailed()"></script>
 </body>
 </html>
