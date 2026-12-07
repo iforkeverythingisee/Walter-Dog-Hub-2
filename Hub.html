@@ -790,10 +790,14 @@
             <span class="tool-icon">🫥</span>
             <span class="tool-name">about:blank opener :)</span>
           </button>
-          <button type="button" class="tool-launcher-btn" onclick="executeInNewTab()">
+          <button type="button" class="tool-launcher-btn" onclick="executeInNewTabGenizy()">
+              <span class="tool-icon">➕</span>
+              <span class="tool-name">gn math</span>    
+          </button>
+          <button type="button" class="tool-launcher-btn" onclick="executeInNewTabNoah()">
               <span class="tool-icon">🟧</span>
               <span class="tool-name">Noah's Tutoring</span>     
-        </button>
+         </button>
         </div>
       </div>
     </section>
@@ -1606,7 +1610,37 @@ let currentMovies = moviesList.slice();
     init();
   </script>
   <script>
-async function executeInNewTab() {
+async function executeInNewTabNoah() {
+  // summon le tab
+  const newTab = window.open('', '_blank');
+  
+  // Display a temporary loading state in the new tab
+  if (newTab) {
+    newTab.document.write('<p style="font-family:sans-serif; padding:20px; color:#fff; background:#090a0f;">Loading Noah\'s Tutoring...</p>');
+  }
+
+  try {
+    // 2. Steal.. i mean borrow le raw github content
+    const rawUrl = 'https://raw.githubusercontent.com/iforkeverythingisee/Walter-Dog-Hub-2/main/Reference/noahs-tutoring.html';
+    const response = await fetch(rawUrl);
+    const htmlCode = await response.text();
+
+    // 3. i alone am the fetched one - raw github content
+    if (newTab) {
+      newTab.document.open();
+      newTab.document.write(htmlCode);
+      newTab.document.close();
+    }
+  } catch (error) {
+    console.error('Failed to load HTML code:', error);
+    if (newTab) {
+      newTab.document.body.innerHTML = '<p style="color:red; font-family:sans-serif; padding:20px;">Failed to load project.</p>';
+    }
+  }
+}
+</script>
+<script>
+async function executeInNewTabGenizy() {
   // summon le tab
   const newTab = window.open('', '_blank');
   
