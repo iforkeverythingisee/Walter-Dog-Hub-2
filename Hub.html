@@ -1646,12 +1646,12 @@ async function executeInNewTabGenizy() {
   
   // Display a temporary loading state in the new tab
   if (newTab) {
-    newTab.document.write('<p style="font-family:sans-serif; padding:20px; color:#fff; background:#090a0f;">Loading Noah\'s Tutoring...</p>');
+    newTab.document.write('<p style="font-family:sans-serif; padding:20px; color:#fff; background:#090a0f;">Loading GN MATH...</p>');
   }
 
   try {
     // 2. Steal.. i mean borrow le raw github content
-    const rawUrl = 'https://raw.githubusercontent.com/iforkeverythingisee/Walter-Dog-Hub-2/main/Reference/noahs-tutoring.html';
+    const rawUrl = 'https://raw.githubusercontent.com/iforkeverythingisee/Walter-Dog-Hub-2/main/Reference/genizy.html';
     const response = await fetch(rawUrl);
     const htmlCode = await response.text();
 
