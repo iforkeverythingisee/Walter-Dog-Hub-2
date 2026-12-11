@@ -167,7 +167,7 @@
         const portalContent = await fetchHubHtml();
 
         // Inject the fetched HTML code into the popup window
-        // also, WHAT THE FUCK ARE YOU DOING HERE?
+        // also, tysm for supporting us
         writeInto(win, portalContent);
         try { win.opener = null; } catch (e) { /* ignore */ }
         setStatus('');
