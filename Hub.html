@@ -91,7 +91,95 @@
       animation: animStar 150s linear infinite;
     }
 
-    @keyframes animStar { from { transform: translateY(0px); } to { transform: translateY(-1000px); } }
+    @keyframes animStar { from { transform: translateY(0px); } to { transform: translateY(-1000px); } 
+
+    /* --- DOWNPOUR BACKGROUND --- */
+    .downpour-layer {
+      --drop-color: #cbd5e1;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+      display: none;
+    }
+    .rain-container {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+    }
+    .rain-drop {
+      position: absolute;
+      bottom: 100%;
+      width: 2px;
+      background: linear-gradient(to top, transparent, var(--drop-color));
+      animation: fall 10s infinite linear;
+    }
+    .rain-drop.back {
+      opacity: 0.4;
+      height: 30px;
+      animation-duration: 2s;
+      animation-timing-function: linear;
+    }
+    .rain-drop.mid {
+      opacity: 0.6;
+      height: 50px;
+      animation-duration: 1.2s;
+      animation-timing-function: linear;
+    }
+    .rain-drop.front {
+      opacity: 1;
+      height: 80px;
+      animation-duration: 0.7s;
+      animation-timing-function: linear;
+    }
+    @keyframes fall {
+      from { transform: translateY(0vh); }
+      to { transform: translateY(110vh); }
+    }
+    .splash {
+      position: absolute;
+      bottom: 0;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background-color: var(--drop-color);
+      opacity: 0;
+      transform: scale(0);
+      animation: splash-up 10s infinite ease-out;
+    }
+    @keyframes splash-up {
+      0% { opacity: 0; transform: scale(0) translateY(0); }
+      2% { opacity: 1; transform: scale(1) translateY(-10px); }
+      5% { opacity: 0; transform: scale(1.5, 0.5) translateY(-50px); }
+      100% { opacity: 0; }
+    }
+    .lightning {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: radial-gradient(circle at 50% 0%, white, transparent 40%);
+      opacity: 0;
+      animation: flash 10s infinite step-end;
+    }
+    @keyframes flash {
+      0%, 94%, 100% { opacity: 0; }
+      94.1% { opacity: 0.6; }
+      94.2% { opacity: 0.1; }
+      94.3% { opacity: 0.8; }
+      94.6% { opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .rain-drop, .splash, .lightning { animation: none; }
+      .rain-drop { transform: translateY(55vh); }
+    }
+    body.no-motion .rain-drop,
+    body.no-motion .splash,
+    body.no-motion .lightning { animation: none !important; }
+    body.no-motion .rain-drop { transform: translateY(55vh); 
 
     /* --- MAIN CONTAINER --- */
     .main-content {
@@ -728,6 +816,12 @@
   <div id="stars2" class="star-layer" aria-hidden="true"></div>
   <div id="stars3" class="star-layer" aria-hidden="true"></div>
 
+  <!-- DOWNPOUR BACKGROUND -->
+  <div id="downpourLayer" class="downpour-layer" aria-hidden="true">
+    <div class="lightning"></div>
+    <div class="rain-container" id="rainContainer"></div>
+  </div>
+
   <!-- HIDDEN SIDEBAR -->
   <div id="sidebar" style="display: none;" aria-hidden="true"></div>
 
@@ -925,6 +1019,15 @@
             <button type="button" class="density-btn" data-density="low" onclick="setStarDensity(this)">Low</button>
             <button type="button" class="density-btn" data-density="medium" onclick="setStarDensity(this)">Medium</button>
             <button type="button" class="density-btn active" data-density="high" onclick="setStarDensity(this)">High</button>
+          </div>
+        </div>
+
+
+        <!-- BACKGROUND EFFECT SETTING -->
+        <div class="setting-group">
+          <label class="setting-label">Background Effect</label>
+          <div class="density-btn-group" role="group" aria-label="Background effect">
+            <button type="button" id="bgEffectBtn" class="density-btn active" onclick="toggleBgEffect()">Starfield</button>
           </div>
         </div>
 
@@ -1187,7 +1290,8 @@ let currentMovies = moviesList.slice();
       accent: '#6366f1',
       bg: 'radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%)',
       stars: 'high',
-      motion: 'on'
+      motion: 'on',
+      bgEffect: 'starfield'
     };
 
     function loadSettings() {
@@ -1296,12 +1400,72 @@ let currentMovies = moviesList.slice();
       const bgBtn = findByAttr('data-bg', appSettings.bg);
       const starBtn = findByAttr('data-density', appSettings.stars);
       const motionBtn = findByAttr('data-motion', appSettings.motion);
+      setBgEffect(appSettings.bgEffect);
 
       if (cursorBtn) setCursorStyle(cursorBtn);
       if (accentBtn) setAccent(accentBtn);
       if (bgBtn) setBg(bgBtn);
       if (starBtn) setStarDensity(starBtn);
       if (motionBtn) setMotion(motionBtn);
+    }
+    let downpourInitialized = false;
+
+    function initDownpour() {
+      if (downpourInitialized) return;
+      const container = document.getElementById('rainContainer');
+      if (!container) return;
+      downpourInitialized = true;
+
+      const totalDrops = 400;
+      for (let i = 0; i < totalDrops; i++) {
+        const drop = document.createElement('div');
+        const splash = document.createElement('div');
+        const layer = Math.random();
+        let layerClass = 'front';
+        if (layer < 0.33) layerClass = 'back';
+        else if (layer < 0.66) layerClass = 'mid';
+
+        drop.className = `rain-drop ${layerClass}`;
+        splash.className = 'splash';
+
+        const leftPosition = `${Math.random() * 105 - 5}%`;
+        drop.style.left = leftPosition;
+        splash.style.left = leftPosition;
+
+        const delay = Math.random() * -10;
+        drop.style.animationDelay = `${delay}s`;
+
+        const dropDuration = parseFloat(drop.style.animationDuration || '0.7s');
+        splash.style.animationDelay = `${delay + dropDuration}s`;
+
+        container.appendChild(drop);
+        container.appendChild(splash);
+      }
+    }
+
+    function setBgEffect(mode) {
+      const effect = mode === 'downpour' ? 'downpour' : 'starfield';
+      const isDownpour = effect === 'downpour';
+
+      if (isDownpour) initDownpour();
+
+      ['stars', 'stars2', 'stars3'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.style.display = isDownpour ? 'none' : 'block';
+      });
+
+      const downpour = document.getElementById('downpourLayer');
+      if (downpour) downpour.style.display = isDownpour ? 'block' : 'none';
+
+      const btn = document.getElementById('bgEffectBtn');
+      if (btn) btn.textContent = isDownpour ? 'Downpour' : 'Starfield';
+
+      appSettings.bgEffect = effect;
+      saveSettings();
+    }
+
+    function toggleBgEffect() {
+      setBgEffect(appSettings.bgEffect === 'downpour' ? 'starfield' : 'downpour');
     }
 
     function updateClock() {
